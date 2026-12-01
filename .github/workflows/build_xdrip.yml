@@ -227,7 +227,10 @@ jobs:
       
       # Install project dependencies
       - name: Install Project Dependencies
-        run: bundle install
+        run: |
+          git config --global gc.writeCommitGraph false
+          git config --global maintenance.auto false
+          bundle install
 
       # Sync the GitHub runner clock with the Windows time server (workaround as suggested in https://github.com/actions/runner/issues/2996)
       - name: Sync clock
