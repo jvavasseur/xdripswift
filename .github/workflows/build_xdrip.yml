@@ -172,7 +172,8 @@ jobs:
     steps:
       #- name: Select Xcode version
       #  run: "sudo xcode-select --switch /Applications/Xcode_26.2.app/Contents/Developer"
-      
+      - name: Debug env
+        run: which -a ruby bundle; ruby -v; bundle -v; xcode-select -p; echo $DEVELOPER_DIR      
       - name: Checkout Repo for syncing
         if: |
           needs.check_alive_and_permissions.outputs.WORKFLOW_PERMISSION == 'true' &&
